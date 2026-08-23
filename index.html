@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Koï Prestige | Vente Spécialisée de Carpes Koï Japonaises & d'Élevage</title>
+  
+  <!-- Tailwind CSS & FontAwesome -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Outfit', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            koi: {
+              red: '#e63946',
+              orange: '#f97316',
+              gold: '#eab308',
+              dark: '#09131f',
+              navy: '#0f2038',
+              surface: '#152945',
+              teal: '#0ea5e9',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Outfit', sans-serif;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #0f2038;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    .carousel-slide {
+      transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  </style>
+</head>
+<body class="bg-[#09131f] text-slate-100 min-h-screen flex flex-col antialiased selection:bg-orange-500 selection:text-white">
+
+  <!-- TOP ANNOUNCEMENT BANNER -->
+  <div id="top-announcement" class="bg-gradient-to-r from-orange-600 via-red-600 to-amber-600 text-white text-xs font-semibold py-2 px-4 shadow-sm">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-2 overflow-hidden whitespace-nowrap">
+        <span class="bg-white/20 px-2 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider">Arrivage Éleveurs Japonais</span>
+        <span class="truncate">📦 Spécimens d'exception photographiés individuellement • Livraison express garantie vivante sous oxygène 24h</span>
+      </div>
+      <div class="hidden md:flex items-center gap-4 text-[11px] font-medium text-white/90 shrink-0">
+        <span class="flex items-center gap-1.5"><i class="fas fa-certificate text-amber-200"></i> Garantie Santé 100%</span>
+        <span class="flex items-center gap-1.5"><i class="fas fa-shield-virus text-emerald-300"></i> Quarantaine Certifiée</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION NAVBAR -->
+  <header class="sticky top-0 z-40 bg-[#09131f]/95 backdrop-blur-md border-b border-slate-800/80 shadow-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-4">
+        
+        <!-- BRAND LOGO -->
+        <a href="#catalogue" class="flex items-center gap-3 group focus:outline-none" id="brand-logo-btn">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-500 via-red-500 to-amber-500 p-0.5 shadow-lg shadow-orange-500/20 group-hover:scale-105 transition-transform duration-300">
+            <div class="w-full h-full bg-[#09131f] rounded-[14px] flex items-center justify-center">
+              <span class="text-2xl transform group-hover:rotate-12 transition-transform duration-300">🐟</span>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-2xl font-black tracking-tight text-white font-heading">KOÏ<span class="text-orange-500">PRESTIGE</span></span>
+              <span class="text-[10px] bg-red-500/20 text-red-400 font-bold px-1.5 py-0.5 rounded border border-red-500/30">JAPON</span>
+            </div>
+            <p class="text-xs text-slate-400 font-medium">Boutique & Vente de Carpes Koï d'Élite</p>
+          </div>
+        </a>
+
+        <!-- SEARCH BAR (DESKTOP) -->
+        <div class="hidden md:flex flex-1 max-w-md mx-4">
+          <div class="relative w-full">
+            <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+            <input 
+              type="text" 
+              id="search-input"
+              oninput="handleSearch(this.value)"
+              placeholder="Rechercher une variété (Kohaku, Showa, Butterfly, Ogon, Tancho...)" 
+              class="w-full pl-10 pr-10 py-2.5 bg-slate-900/80 text-sm text-slate-100 placeholder-slate-400 rounded-xl border border-slate-700/80 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 focus:outline-none transition"
+            >
+            <button 
+              id="clear-search-btn" 
+              onclick="clearSearch()" 
+              class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
+            >
+              <i class="fas fa-times-circle"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT ACTIONS: WISHLIST, CART, WHATSAPP -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Favoris Modal Trigger -->
+          <button 
+            id="wishlist-btn" 
+            onclick="openWishlistModal()"
+            class="relative p-2.5 sm:px-3 sm:py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-2"
+            title="Mes favoris"
+          >
+            <i class="fas fa-heart text-red-400"></i>
+            <span class="hidden sm:inline text-xs font-semibold">Favoris</span>
+            <span id="wishlist-count" class="w-5 h-5 bg-red-500 text-white rounded-full text-[11px] font-bold flex items-center justify-center">0</span>
+          </button>
+
+          <!-- Shopping Cart Trigger -->
+          <button 
+            id="cart-drawer-btn" 
+            onclick="toggleCartDrawer(true)"
+            class="relative p-2.5 sm:px-4 sm:py-2.5 rounded-xl bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-500 hover:to-red-500 text-white font-semibold text-xs sm:text-sm shadow-lg shadow-orange-600/30 transition flex items-center gap-2.5"
+          >
+            <i class="fas fa-shopping-bag text-base"></i>
+            <span class="hidden sm:inline">Mon Panier</span>
+            <span id="cart-total-badge" class="bg-black/30 px-2 py-0.5 rounded-full text-xs font-bold text-white">0€</span>
+            <span id="cart-count" class="w-5 h-5 bg-white text-orange-600 rounded-full text-[11px] font-black flex items-center justify-center">0</span>
+          </button>
+
+          <!-- WhatsApp Direct Advice -->
+          <a 
+            id="whatsapp-header-btn"
+            href="https://wa.me/33600000000?text=Bonjour,%20je%20souhaite%20des%20conseils%20sur%20vos%20Carpes%20Koï%20disponibles" 
+            target="_blank"
+            class="hidden lg:flex items-center gap-2 px-3 py-2 rounded-xl bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600/30 border border-emerald-500/40 text-xs font-semibold transition"
+          >
+            <i class="fab fa-whatsapp text-base text-emerald-400"></i>
+            <span>Conseil Éleveur</span>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- SEARCH BAR (MOBILE ONLY) -->
+      <div class="md:hidden pb-3">
+        <div class="relative w-full">
+          <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+          <input 
+            type="text" 
+            id="mobile-search-input"
+            oninput="handleSearch(this.value)"
+            placeholder="Rechercher une carpe koï..." 
+            class="w-full pl-10 pr-10 py-2 bg-slate-900 text-sm text-slate-100 placeholder-slate-400 rounded-xl border border-slate-700 focus:border-orange-500 focus:outline-none"
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- QUICK CATEGORIES SUBNAV -->
+    <div class="bg-[#0b1726] border-t border-slate-800/60 overflow-x-auto custom-scrollbar">
+      <div class="max-w-7xl mx-auto px-4 flex items-center gap-2 py-2.5 text-xs font-semibold whitespace-nowrap">
+        <span class="text-slate-400 flex items-center gap-1 mr-2"><i class="fas fa-sliders-h text-orange-400"></i> Rayons :</span>
+        <button onclick="setCategoryFilter('all')" class="cat-pill active px-3.5 py-1.5 rounded-lg bg-orange-600 text-white transition shadow-sm" data-category="all">Toutes nos Koï (<span id="total-fish-count">8</span>)</button>
+        <button onclick="setCategoryFilter('gosanke')" class="cat-pill px-3.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition" data-category="gosanke">👑 Les Gosanke (Kohaku, Showa, Sanke)</button>
+        <button onclick="setCategoryFilter('butterfly')" class="cat-pill px-3.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition" data-category="butterfly">🦋 Koï Butterfly / Voilées</button>
+        <button onclick="setCategoryFilter('hikari')" class="cat-pill px-3.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition" data-category="hikari">✨ Hikari Métalliques (Ogon, Matsuba)</button>
+        <button onclick="setCategoryFilter('tosai')" class="cat-pill px-3.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition" data-category="tosai">🌱 Jeunes Koï Tosai</button>
+        <button onclick="setCategoryFilter('nisai')" class="cat-pill px-3.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition" data-category="nisai">🏆 Grands Spécimens Nisai & Sansai (35-50 cm)</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- DYNAMIC HERO & POND CAROUSEL -->
+  <section class="relative bg-gradient-to-b from-[#0f2038] via-[#09131f] to-[#09131f] py-8 md:py-14 overflow-hidden border-b border-slate-800/80">
+    <div class="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(#f97316_1px,transparent_1px)] [background-size:24px_24px]"></div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- TOP POND CAROUSEL (LUSH & RELAXING PONDS) -->
+      <div class="relative w-full rounded-3xl overflow-hidden shadow-2xl border border-slate-700/80 bg-slate-950 mb-10 group">
+        
+        <!-- Slides Track -->
+        <div id="hero-carousel-track" class="relative h-72 sm:h-96 md:h-[420px] w-full overflow-hidden">
+          
+          <!-- Slide 1: Zen Koi Pond -->
+          <div class="carousel-slide absolute inset-0 opacity-100 transform scale-100 z-10" data-slide="0">
+            <img src="/zen_koi_pond.png" alt="Bassin Zen Japonais avec Carpes Koï" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/50 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent"></div>
+            
+            <div class="absolute bottom-6 left-6 md:bottom-10 md:left-10 max-w-xl text-left space-y-2 z-20">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-500/20 text-orange-400 border border-orange-500/30 text-xs font-bold uppercase tracking-wider">
+                <i class="fas fa-water text-orange-400"></i> Ambiance Zen & Bassin Japonais
+              </span>
+              <h2 class="text-2xl sm:text-4xl font-black text-white font-heading leading-tight">
+                L'Harmonie Absolue des Carpes Koï
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-300 line-clamp-2">
+                Découvrez des poissons sélectionnés pour leur patron éclatant, leur vitalité et leur douceur dans les plus beaux bassins d'ornement.
+              </p>
+              <div class="pt-2">
+                <a href="#catalogue" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-bold text-xs shadow-lg transition">
+                  <i class="fas fa-fish"></i> Voir les Poissons Disponibles
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2: Waterfall Pond -->
+          <div class="carousel-slide absolute inset-0 opacity-0 transform scale-105 pointer-events-none z-0" data-slide="1">
+            <img src="/waterfall_pond.png" alt="Bassin Tropical avec Cascade et Nénuphars" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/50 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent"></div>
+            
+            <div class="absolute bottom-6 left-6 md:bottom-10 md:left-10 max-w-xl text-left space-y-2 z-20">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold uppercase tracking-wider">
+                <i class="fas fa-leaf text-emerald-400"></i> Cascade Naturelle & Eau Cristalline
+              </span>
+              <h2 class="text-2xl sm:text-4xl font-black text-white font-heading leading-tight">
+                Oxygénation & Bien-Être Aquatique
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-300 line-clamp-2">
+                Une eau pure et oxygénée permet un épanouissement spectaculaire des couleurs et des motifs des Koï.
+              </p>
+              <div class="pt-2">
+                <button onclick="openGuideModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-white border border-slate-600 font-bold text-xs shadow-lg transition">
+                  <i class="fas fa-book-open text-orange-400"></i> Conseils Qualité d'Eau
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3: Luxury Garden Pond -->
+          <div class="carousel-slide absolute inset-0 opacity-0 transform scale-105 pointer-events-none z-0" data-slide="2">
+            <img src="/luxury_koi_pond.png" alt="Bassin de Jardin Contemporain" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/50 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent"></div>
+            
+            <div class="absolute bottom-6 left-6 md:bottom-10 md:left-10 max-w-xl text-left space-y-2 z-20">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-bold uppercase tracking-wider">
+                <i class="fas fa-gem text-amber-400"></i> Spécimens d'Exception
+              </span>
+              <h2 class="text-2xl sm:text-4xl font-black text-white font-heading leading-tight">
+                Des Lignées Authentiques de Niigata
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-300 line-clamp-2">
+                Chaque carpe Koï est photographiée individuellement pour vous garantir un poisson fidèle à vos attentes.
+              </p>
+              <div class="pt-2">
+                <a href="#catalogue" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-bold text-xs shadow-lg transition">
+                  <i class="fas fa-eye"></i> Découvrir les Variétés
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 4: Japanese Bridge Pond -->
+          <div class="carousel-slide absolute inset-0 opacity-0 transform scale-105 pointer-events-none z-0" data-slide="3">
+            <img src="/bridge_koi_pond.png" alt="Pont Japonais au-dessus du Bassin de Carpes Koï" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/50 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent"></div>
+            
+            <div class="absolute bottom-6 left-6 md:bottom-10 md:left-10 max-w-xl text-left space-y-2 z-20">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-bold uppercase tracking-wider">
+                <i class="fas fa-torii-gate text-rose-400"></i> Tradition Japonaise
+              </span>
+              <h2 class="text-2xl sm:text-4xl font-black text-white font-heading leading-tight">
+                Symbole de Sérénité et de Prospérité
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-300 line-clamp-2">
+                Apportez de la vie et des reflets chatoyants à votre extérieur avec nos Koï apprivoisées.
+              </p>
+              <div class="pt-2">
+                <a href="https://wa.me/33600000000" target="_blank" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-lg transition">
+                  <i class="fab fa-whatsapp"></i> Poser une question à l'éleveur
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Carousel Navigation Arrows -->
+        <button 
+          onclick="prevCarouselSlide()" 
+          class="absolute left-4 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-slate-900/80 hover:bg-orange-600 text-white flex items-center justify-center transition border border-slate-700 shadow-xl opacity-80 hover:opacity-100"
+          aria-label="Photo précédente"
+        >
+          <i class="fas fa-chevron-left"></i>
+        </button>
+
+        <button 
+          onclick="nextCarouselSlide()" 
+          class="absolute right-4 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-slate-900/80 hover:bg-orange-600 text-white flex items-center justify-center transition border border-slate-700 shadow-xl opacity-80 hover:opacity-100"
+          aria-label="Photo suivante"
+        >
+          <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <!-- Carousel Dots Indicators -->
+        <div class="absolute bottom-4 right-6 z-30 flex items-center gap-2">
+          <button onclick="setCarouselSlide(0)" class="carousel-dot w-8 h-2 rounded-full bg-orange-500 transition-all duration-300" data-dot="0"></button>
+          <button onclick="setCarouselSlide(1)" class="carousel-dot w-2.5 h-2 rounded-full bg-white/40 hover:bg-white transition-all duration-300" data-dot="1"></button>
+          <button onclick="setCarouselSlide(2)" class="carousel-dot w-2.5 h-2 rounded-full bg-white/40 hover:bg-white transition-all duration-300" data-dot="2"></button>
+          <button onclick="setCarouselSlide(3)" class="carousel-dot w-2.5 h-2 rounded-full bg-white/40 hover:bg-white transition-all duration-300" data-dot="3"></button>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TRUST BAR / GUARANTEES -->
+  <section class="bg-slate-950 border-b border-slate-800 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-slate-900/50 border border-slate-800/80">
+          <div class="w-10 h-10 rounded-xl bg-orange-500/10 text-orange-400 flex items-center justify-center shrink-0 text-lg">
+            <i class="fas fa-box-open"></i>
+          </div>
+          <div>
+            <h4 class="text-xs font-bold text-white uppercase tracking-wider">Emballage Sous Oxygène</h4>
+            <p class="text-[11px] text-slate-400">Double poche étanche & caisse isotherme</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-slate-900/50 border border-slate-800/80">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0 text-lg">
+            <i class="fas fa-heartbeat"></i>
+          </div>
+          <div>
+            <h4 class="text-xs font-bold text-white uppercase tracking-wider">Garantie Arrivée Vivante</h4>
+            <p class="text-[11px] text-slate-400">Remplacement ou remboursement immédiat</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-slate-900/50 border border-slate-800/80">
+          <div class="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center shrink-0 text-lg">
+            <i class="fas fa-certificate"></i>
+          </div>
+          <div>
+            <h4 class="text-xs font-bold text-white uppercase tracking-wider">Authenticité & Lignées</h4>
+            <p class="text-[11px] text-slate-400">Certificat d'origine fourni pour Nisai/Sansai</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-slate-900/50 border border-slate-800/80">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0 text-lg">
+            <i class="fab fa-whatsapp"></i>
+          </div>
+          <div>
+            <h4 class="text-xs font-bold text-white uppercase tracking-wider">Suivi Personnalisé</h4>
+            <p class="text-[11px] text-slate-400">Conseil éleveur & aide à l'introduction</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN SHOPPING CATALOG -->
+  <main id="catalogue" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-1 w-full">
+    
+    <!-- CATALOG HEADER & CONTROLS -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-6 border-b border-slate-800">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white font-heading tracking-tight">Catalogue des Carpes Koï Disponibles</h2>
+        </div>
+        <p class="text-slate-400 text-xs sm:text-sm mt-1">
+          Spécimens uniques présentés en photos réelles : le poisson affiché est exactement celui expédié dans votre bassin.
+        </p>
+      </div>
+
+      <!-- FILTER & SORT CONTROLS -->
+      <div class="flex flex-wrap items-center gap-3">
+        <!-- Size filter dropdown -->
+        <div class="relative">
+          <select 
+            id="size-select" 
+            onchange="applyFilters()" 
+            class="bg-slate-900 text-slate-200 text-xs font-medium pl-3 pr-8 py-2.5 rounded-xl border border-slate-700 focus:border-orange-500 focus:outline-none appearance-none cursor-pointer"
+          >
+            <option value="all">Toutes les tailles</option>
+            <option value="small">Petites (10 - 20 cm)</option>
+            <option value="medium">Moyennes (21 - 35 cm)</option>
+            <option value="large">Grandes (36 - 50 cm)</option>
+          </select>
+          <i class="fas fa-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-[10px] pointer-events-none"></i>
+        </div>
+
+        <!-- Sort dropdown -->
+        <div class="relative">
+          <select 
+            id="sort-select" 
+            onchange="applyFilters()" 
+            class="bg-slate-900 text-slate-200 text-xs font-medium pl-3 pr-8 py-2.5 rounded-xl border border-slate-700 focus:border-orange-500 focus:outline-none appearance-none cursor-pointer"
+          >
+            <option value="featured">Tri : Spécimens Vedettes</option>
+            <option value="price-asc">Prix : Moins cher au plus cher</option>
+            <option value="price-desc">Prix : Plus cher au moins cher</option>
+            <option value="size-desc">Taille : Plus grande au plus petite</option>
+          </select>
+          <i class="fas fa-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-[10px] pointer-events-none"></i>
+        </div>
+
+        <!-- Reset button -->
+        <button 
+          id="reset-filter-btn" 
+          onclick="resetAllFilters()"
+          class="hidden px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition flex items-center gap-1.5"
+          title="Réinitialiser les filtres"
+        >
+          <i class="fas fa-undo text-[10px]"></i>
+          <span>Effacer filtres</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ACTIVE FILTER TAGS DISPLAY -->
+    <div id="active-filters-row" class="hidden flex items-center gap-2 flex-wrap mb-6 text-xs">
+      <span class="text-slate-400 font-medium">Filtres actifs :</span>
+      <div id="active-filters-container" class="flex flex-wrap gap-1.5"></div>
+    </div>
+
+    <!-- FISH CARDS GRID -->
+    <div id="fish-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <!-- Generated dynamically by JS -->
+    </div>
+
+    <!-- EMPTY SEARCH STATE -->
+    <div id="empty-state" class="hidden text-center py-16 px-4 bg-slate-900/50 rounded-3xl border border-slate-800">
+      <div class="w-16 h-16 bg-slate-800 rounded-full flex items-center justify-center mx-auto mb-4 text-slate-400 text-2xl">
+        <i class="fas fa-fish"></i>
+      </div>
+      <h3 class="text-lg font-bold text-white mb-1">Aucune Carpe Koï trouvée</h3>
+      <p class="text-sm text-slate-400 max-w-md mx-auto mb-4">
+        Essayez de modifier votre recherche ou vos filtres de taille et de catégorie.
+      </p>
+      <button 
+        onclick="resetAllFilters()" 
+        class="px-4 py-2 bg-orange-600 hover:bg-orange-500 text-white rounded-xl text-xs font-bold transition"
+      >
+        Réinitialiser tous les filtres
+      </button>
+    </div>
+
+    <!-- BASSIN WATER QUALITY & FEEDING ACCESSORIES SECTION -->
+    <section class="mt-20 pt-12 border-t border-slate-800/80">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8">
+        <div>
+          <span class="text-xs uppercase font-bold text-orange-400 tracking-wider">Nutrition & Soins des Carpes Koï</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white font-heading mt-1">Alimentation Spécifique & Entretien</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Nourriture de qualité japonaise pour rehausser les couleurs et soutenir l'immunité de vos poissons.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Accessory 1 -->
+        <div class="bg-slate-900/90 rounded-2xl p-5 border border-slate-800 hover:border-slate-700 transition flex flex-col justify-between">
+          <div class="flex gap-4 items-start">
+            <div class="w-20 h-20 bg-slate-800 rounded-xl overflow-hidden shrink-0 flex items-center justify-center">
+              <span class="text-3xl">🍲</span>
+            </div>
+            <div>
+              <span class="text-[10px] bg-orange-500/20 text-orange-400 font-bold px-2 py-0.5 rounded">Aliment Flottant</span>
+              <h4 class="text-base font-bold text-white mt-1">Hikari Gold Color Enhancing</h4>
+              <p class="text-xs text-slate-400 mt-1">Pellets médium 5kg. Enrichi en spiruline pour intensifier le rouge profond des Kohaku et Showa.</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between mt-4 pt-3 border-t border-slate-800">
+            <span class="text-lg font-black text-white">49.90 €</span>
+            <button onclick="addAccessoryToCart('Hikari Gold 5kg', 49.90, '🍲')" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-orange-600 text-white text-xs font-bold transition flex items-center gap-1.5">
+              <i class="fas fa-cart-plus"></i> Ajouter
+            </button>
+          </div>
+        </div>
+
+        <!-- Accessory 2 -->
+        <div class="bg-slate-900/90 rounded-2xl p-5 border border-slate-800 hover:border-slate-700 transition flex flex-col justify-between">
+          <div class="flex gap-4 items-start">
+            <div class="w-20 h-20 bg-slate-800 rounded-xl overflow-hidden shrink-0 flex items-center justify-center">
+              <span class="text-3xl">🌿</span>
+            </div>
+            <div>
+              <span class="text-[10px] bg-emerald-500/20 text-emerald-400 font-bold px-2 py-0.5 rounded">Santé & Immunité</span>
+              <h4 class="text-base font-bold text-white mt-1">Hikari Wheat-Germ Digest</h4>
+              <p class="text-xs text-slate-400 mt-1">Idéal pour les saisons fraîches et les poissons en croissance. Haute digestibilité.</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between mt-4 pt-3 border-t border-slate-800">
+            <span class="text-lg font-black text-white">42.50 €</span>
+            <button onclick="addAccessoryToCart('Hikari Wheat-Germ 5kg', 42.50, '🌿')" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-orange-600 text-white text-xs font-bold transition flex items-center gap-1.5">
+              <i class="fas fa-cart-plus"></i> Ajouter
+            </button>
+          </div>
+        </div>
+
+        <!-- Accessory 3 -->
+        <div class="bg-slate-900/90 rounded-2xl p-5 border border-slate-800 hover:border-slate-700 transition flex flex-col justify-between">
+          <div class="flex gap-4 items-start">
+            <div class="w-20 h-20 bg-slate-800 rounded-xl overflow-hidden shrink-0 flex items-center justify-center">
+              <span class="text-3xl">🧪</span>
+            </div>
+            <div>
+              <span class="text-[10px] bg-sky-500/20 text-sky-400 font-bold px-2 py-0.5 rounded">Test Eau de Bassin</span>
+              <h4 class="text-base font-bold text-white mt-1">Mallette Test Gouttes JBL ProAqua</h4>
+              <p class="text-xs text-slate-400 mt-1">Mesure précise pH, GH, KH, Nitrites NO2, Nitrates NO3 et Ammoniac NH4 pour eau limpide.</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between mt-4 pt-3 border-t border-slate-800">
+            <span class="text-lg font-black text-white">59.00 €</span>
+            <button onclick="addAccessoryToCart('Mallette JBL ProAqua Test', 59.00, '🧪')" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-orange-600 text-white text-xs font-bold transition flex items-center gap-1.5">
+              <i class="fas fa-cart-plus"></i> Ajouter
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- POND & KOI CARE ACCLIMATIZATION FAQ SECTION -->
+  <section class="bg-slate-950 py-16 border-t border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-12">
+        <span class="text-xs uppercase font-bold text-orange-400 tracking-wider">Guide d'Introduction</span>
+        <h2 class="text-3xl font-black text-white font-heading mt-2">Comment se passe la réception de vos Koï ?</h2>
+        <p class="text-sm text-slate-400 mt-2 max-w-xl mx-auto">Toutes les étapes pour introduire sereinement vos nouveaux poissons dans votre bassin.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <div class="bg-slate-900/80 rounded-2xl p-6 border border-slate-800 space-y-3">
+          <div class="w-12 h-12 bg-orange-500/20 text-orange-400 rounded-xl flex items-center justify-center font-bold text-xl font-heading">
+            1
+          </div>
+          <h3 class="text-base font-bold text-white font-heading">Égalisation des températures</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Faites flotter le sac fermé à la surface de votre bassin pendant 20 à 30 minutes sans l'ouvrir pour équilibrer la température de l'eau.
+          </p>
+        </div>
+
+        <div class="bg-slate-900/80 rounded-2xl p-6 border border-slate-800 space-y-3">
+          <div class="w-12 h-12 bg-red-500/20 text-red-400 rounded-xl flex items-center justify-center font-bold text-xl font-heading">
+            2
+          </div>
+          <h3 class="text-base font-bold text-white font-heading">Mélange progressif de l'eau</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Ouvrez le sac et ajoutez progressivement de l'eau du bassin (1 verre toutes les 5 minutes) pour adapter le pH et la pression osmotique.
+          </p>
+        </div>
+
+        <div class="bg-slate-900/80 rounded-2xl p-6 border border-slate-800 space-y-3">
+          <div class="w-12 h-12 bg-emerald-500/20 text-emerald-400 rounded-xl flex items-center justify-center font-bold text-xl font-heading">
+            3
+          </div>
+          <h3 class="text-base font-bold text-white font-heading">Libération à l'épuisette</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Sortez délicatement le poisson du sac avec une épuisette sans verser l'eau de transport dans votre bassin, puis observez sa nage paisible.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#060c14] border-t border-slate-800/80 text-slate-400 text-xs py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+        
+        <div class="space-y-3 md:col-span-2">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">🐟</span>
+            <span class="text-xl font-black text-white font-heading tracking-tight">KOÏ<span class="text-orange-500">PRESTIGE</span></span>
+          </div>
+          <p class="text-slate-400 text-xs max-w-md leading-relaxed">
+            Spécialiste de la vente de Carpes Koï japonaises sélectionnées auprès des meilleurs éleveurs du Japon (Niigata, Dainichi, Isa, Marudo, Ogata). Santé rigoureusement contrôlée et quarantaine certifiée.
+          </p>
+          <div class="flex items-center gap-3 pt-2">
+            <a href="https://wa.me/33600000000" target="_blank" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-emerald-600 text-slate-300 hover:text-white flex items-center justify-center transition">
+              <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="mailto:contact@koiprestige.fr" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-orange-600 text-slate-300 hover:text-white flex items-center justify-center transition">
+              <i class="fas fa-envelope"></i>
+            </a>
+            <a href="tel:+33600000000" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-sky-600 text-slate-300 hover:text-white flex items-center justify-center transition">
+              <i class="fas fa-phone"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold uppercase tracking-wider mb-3">Variétés Vedettes</h4>
+          <ul class="space-y-2 text-slate-400">
+            <li><a href="javascript:void(0)" onclick="filterByVariety('Kohaku')" class="hover:text-orange-400 transition">Carpes Koï Kohaku</a></li>
+            <li><a href="javascript:void(0)" onclick="filterByVariety('Showa')" class="hover:text-orange-400 transition">Carpes Koï Showa Sanshoku</a></li>
+            <li><a href="javascript:void(0)" onclick="filterByVariety('Yamabuki')" class="hover:text-orange-400 transition">Yamabuki Ogon Or</a></li>
+            <li><a href="javascript:void(0)" onclick="filterByVariety('Butterfly')" class="hover:text-orange-400 transition">Koï Voilées / Butterfly</a></li>
+            <li><a href="javascript:void(0)" onclick="filterByVariety('Tancho')" class="hover:text-orange-400 transition">Tancho Kohaku</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold uppercase tracking-wider mb-3">Services & Sécurité</h4>
+          <ul class="space-y-2 text-slate-400">
+            <li class="flex items-center gap-2"><i class="fas fa-truck text-orange-400"></i> Livraison Express sous Oxygène</li>
+            <li class="flex items-center gap-2"><i class="fas fa-shield-alt text-emerald-400"></i> Garantie Santé Vivante</li>
+            <li class="flex items-center gap-2"><i class="fas fa-clock text-sky-400"></i> Expédition du Mardi au Jeudi</li>
+            <li class="flex items-center gap-2"><i class="fas fa-store text-amber-400"></i> Retrait Click & Collect possible</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
+        <p>© 2026 Koï Prestige. Tous droits réservés. Vente & Élevage de poissons de bassin.</p>
+        <p class="flex items-center gap-2">
+          <span>Agrément DDPP & Certificat de capacité faune aquatique</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================== -->
+  <!-- MODAL: PRODUCT DETAILS MODAL (SPECIMEN VIEW) -->
+  <!-- ======================================================== -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm overflow-y-auto flex items-center justify-center p-4">
+    <div class="relative w-full max-w-3xl bg-[#0f2038] border border-slate-700/80 rounded-3xl shadow-2xl overflow-hidden text-slate-100 my-8">
+      
+      <!-- Close button -->
+      <button 
+        onclick="closeProductModal()" 
+        class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-slate-900/80 hover:bg-red-600 text-white flex items-center justify-center transition border border-slate-700"
+      >
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div id="product-modal-content" class="p-6 sm:p-8">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- DRAWER: SHOPPING CART (PANIER D'ACHAT) -->
+  <!-- ======================================================== -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden transition-opacity">
+    <!-- Backdrop -->
+    <div class="absolute inset-0 bg-black/70 backdrop-blur-xs" onclick="toggleCartDrawer(false)"></div>
+    
+    <!-- Drawer panel -->
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-[#0d1c30] border-l border-slate-800 shadow-2xl flex flex-col z-10">
+      
+      <!-- Cart Header -->
+      <div class="p-5 border-b border-slate-800 flex items-center justify-between bg-[#0a1626]">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-orange-500/10 text-orange-400 flex items-center justify-center text-lg">
+            <i class="fas fa-shopping-bag"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white font-heading">Mon Panier Koï</h3>
+            <span id="drawer-items-count" class="text-xs text-slate-400">0 article</span>
+          </div>
+        </div>
+        <button onclick="toggleCartDrawer(false)" class="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800">
+          <i class="fas fa-times text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Free Delivery Progress Bar -->
+      <div class="bg-slate-900/90 px-5 py-3 border-b border-slate-800 text-xs">
+        <div class="flex justify-between items-center mb-1.5 font-medium">
+          <span id="shipping-progress-text" class="text-slate-300">Livraison express sécurisée sous oxygène</span>
+          <span class="text-orange-400 font-bold">Dès 250 €</span>
+        </div>
+        <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+          <div id="shipping-progress-bar" class="h-full bg-gradient-to-r from-orange-500 to-emerald-400 rounded-full w-0 transition-all duration-500"></div>
+        </div>
+      </div>
+
+      <!-- Cart Items List -->
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4 custom-scrollbar">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Cart Footer / Checkout -->
+      <div class="p-5 border-t border-slate-800 bg-[#0a1626] space-y-4">
+        <div class="space-y-1.5 text-xs text-slate-300">
+          <div class="flex justify-between">
+            <span>Sous-total articles</span>
+            <span id="cart-subtotal" class="font-bold text-white">0.00 €</span>
+          </div>
+          <div class="flex justify-between">
+            <span>Conditionnement isotherme & oxygène</span>
+            <span class="text-emerald-400 font-semibold">Offert</span>
+          </div>
+          <div class="flex justify-between pt-2 border-t border-slate-800 text-base font-bold text-white font-heading">
+            <span>Total TTC</span>
+            <span id="cart-grandtotal" class="text-xl text-orange-400">0.00 €</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-2">
+          <!-- WhatsApp order -->
+          <button 
+            id="checkout-whatsapp-btn"
+            onclick="checkoutViaWhatsApp()" 
+            class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/20 transition"
+          >
+            <i class="fab fa-whatsapp text-lg"></i>
+            <span>Commander / Réserver via WhatsApp</span>
+          </button>
+          
+          <!-- Direct Checkout modal button -->
+          <button 
+            onclick="openOrderFormModal()" 
+            class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-orange-500/20 transition"
+          >
+            <i class="fas fa-check-circle"></i>
+            <span>Valider la commande en ligne</span>
+          </button>
+        </div>
+
+        <p class="text-[10px] text-slate-400 text-center flex items-center justify-center gap-1.5">
+          <i class="fas fa-lock text-emerald-400"></i> Paiement à la confirmation • Expédition sécurisée 24h
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL: ORDER FORM (COMMANDE EN LIGNE) -->
+  <!-- ======================================================== -->
+  <div id="order-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm overflow-y-auto flex items-center justify-center p-4">
+    <div class="relative w-full max-w-lg bg-[#0f2038] border border-slate-700 rounded-3xl shadow-2xl p-6 sm:p-8 text-slate-100 my-8">
+      <button onclick="closeOrderModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center transition">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-10 h-10 rounded-xl bg-orange-500/20 text-orange-400 flex items-center justify-center text-lg">
+          <i class="fas fa-shipping-fast"></i>
+        </div>
+        <div>
+          <h3 class="text-xl font-bold text-white font-heading">Finaliser la Commande</h3>
+          <p class="text-xs text-slate-400">Réservation de vos carpes Koï sélectionnées</p>
+        </div>
+      </div>
+
+      <form id="order-form" onsubmit="submitOrder(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Nom et Prénom *</label>
+          <input required type="text" id="order-name" placeholder="Ex: Jean Dupont" class="w-full px-3.5 py-2.5 bg-slate-900 text-sm rounded-xl border border-slate-700 focus:border-orange-500 focus:outline-none text-white">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Téléphone (pour le transporteur) *</label>
+            <input required type="tel" id="order-phone" placeholder="06 12 34 56 78" class="w-full px-3.5 py-2.5 bg-slate-900 text-sm rounded-xl border border-slate-700 focus:border-orange-500 focus:outline-none text-white">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Email *</label>
+            <input required type="email" id="order-email" placeholder="jean.dupont@email.com" class="w-full px-3.5 py-2.5 bg-slate-900 text-sm rounded-xl border border-slate-700 focus:border-orange-500 focus:outline-none text-white">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Mode de Réception *</label>
+          <select id="order-mode" class="w-full px-3.5 py-2.5 bg-slate-900 text-sm rounded-xl border border-slate-700 focus:border-orange-500 focus:outline-none text-white">
+            <option value="livraison">🚚 Livraison express à domicile (Sous 24h avec oxygène)</option>
+            <option value="retrait">🏬 Retrait Click & Collect à l'élevage (Gratuit)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Adresse de livraison / Ville</label>
+          <input type="text" id="order-address" placeholder="12 rue du Bassin, 75000 Paris" class="w-full px-3.5 py-2.5 bg-slate-900 text-sm rounded-xl border border-slate-700 focus:border-orange-500 focus:outline-none text-white">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Date souhaitée pour l'accueil du poisson</label>
+          <input type="date" id="order-date" class="w-full px-3.5 py-2.5 bg-slate-900 text-sm rounded-xl border border-slate-700 focus:border-orange-500 focus:outline-none text-white">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Instructions ou volume du bassin</label>
+          <textarea id="order-notes" rows="2" placeholder="Ex: volume de mon bassin 12m3, présence de plantes..." class="w-full px-3.5 py-2 bg-slate-900 text-sm rounded-xl border border-slate-700 focus:border-orange-500 focus:outline-none text-white"></textarea>
+        </div>
+
+        <div class="bg-slate-900 p-3.5 rounded-xl border border-slate-800 text-xs flex items-center justify-between font-bold">
+          <span>Montant Total :</span>
+          <span id="order-modal-total" class="text-orange-400 text-base">0.00 €</span>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white font-bold text-sm shadow-xl shadow-orange-500/25 transition">
+          Confirmer ma Demande de Réservation
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL: WISHLIST (FAVORIS) -->
+  <!-- ======================================================== -->
+  <div id="wishlist-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm overflow-y-auto flex items-center justify-center p-4">
+    <div class="relative w-full max-w-xl bg-[#0f2038] border border-slate-700 rounded-3xl shadow-2xl p-6 sm:p-8 text-slate-100 my-8">
+      <button onclick="closeWishlistModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center transition">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-10 h-10 rounded-xl bg-red-500/20 text-red-400 flex items-center justify-center text-lg">
+          <i class="fas fa-heart"></i>
+        </div>
+        <div>
+          <h3 class="text-xl font-bold text-white font-heading">Mes Spécimens Favoris</h3>
+          <p class="text-xs text-slate-400">Vos coups de cœur sauvegardés pour ce bassin</p>
+        </div>
+      </div>
+
+      <div id="wishlist-items-container" class="space-y-3 max-h-96 overflow-y-auto custom-scrollbar">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL: ACCLIMATATION GUIDE -->
+  <!-- ======================================================== -->
+  <div id="guide-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm overflow-y-auto flex items-center justify-center p-4">
+    <div class="relative w-full max-w-2xl bg-[#0f2038] border border-slate-700 rounded-3xl shadow-2xl p-6 sm:p-8 text-slate-100 my-8">
+      <button onclick="closeGuideModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center transition">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-10 h-10 rounded-xl bg-orange-500/20 text-orange-400 flex items-center justify-center text-lg">
+          <i class="fas fa-book-open"></i>
+        </div>
+        <div>
+          <h3 class="text-xl font-bold text-white font-heading">Guide Pratique du Bassin & Carpes Koï</h3>
+          <p class="text-xs text-slate-400">Paramètres d'eau et règles d'or pour des Koï en parfaite santé</p>
+        </div>
+      </div>
+
+      <div class="space-y-4 text-xs text-slate-300 leading-relaxed">
+        <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800">
+          <h4 class="font-bold text-white text-sm mb-2 flex items-center gap-2">
+            <i class="fas fa-tint text-sky-400"></i> Paramètres d'eau idéaux pour la Carpe Koï
+          </h4>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center pt-2">
+            <div class="bg-slate-800/80 p-2 rounded-lg"><span class="text-slate-400 block text-[10px]">pH</span><strong class="text-white text-sm">7.2 - 8.0</strong></div>
+            <div class="bg-slate-800/80 p-2 rounded-lg"><span class="text-slate-400 block text-[10px]">KH (Alcalinité)</span><strong class="text-white text-sm">6 - 9 °dKH</strong></div>
+            <div class="bg-slate-800/80 p-2 rounded-lg"><span class="text-slate-400 block text-[10px]">Nitrites NO2</span><strong class="text-emerald-400 text-sm">0.0 mg/L</strong></div>
+            <div class="bg-slate-800/80 p-2 rounded-lg"><span class="text-slate-400 block text-[10px]">Température</span><strong class="text-amber-400 text-sm">15°C - 26°C</strong></div>
+          </div>
+        </div>
+
+        <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800">
+          <h4 class="font-bold text-white text-sm mb-1 flex items-center gap-2">
+            <i class="fas fa-water text-emerald-400"></i> Volume minimum recommandé
+          </h4>
+          <p>Comptez environ 1 m³ (1 000 Litres) d'eau par Carpe Koï adulte avec un système de filtration biologique efficace et une lampe UV adaptée.</p>
+        </div>
+
+        <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800">
+          <h4 class="font-bold text-white text-sm mb-1 flex items-center gap-2">
+            <i class="fas fa-shield-virus text-orange-400"></i> Quarantaine et Sécurité
+          </h4>
+          <p>Toutes nos carpes Koï subissent un protocole strict de 4 semaines en bac de quarantaine à 22°C avec contrôles parasitaires et bactériens avant mise en vente.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+    <div class="flex items-center gap-3 bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-700">
+      <span id="toast-icon" class="text-emerald-400 text-lg"><i class="fas fa-check-circle"></i></span>
+      <span id="toast-message" class="text-xs font-semibold">Action réussie</span>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- JAVASCRIPT: DATA & STORE ENGINE -->
+  <!-- ======================================================== -->
+  <script>
+    // KOI FISH INVENTORY DATABASE WITH REAL GENERATED FISH PHOTOGRAPHY
+    const KOI_DATA = [
+      {
+        id: 1,
+        name: "Kohaku 3-Step Maruten",
+        japanese_name: "紅白",
+        variety: "Kohaku",
+        category: "gosanke",
+        size_category: "large",
+        size_cm: 48,
+        age: "Sansai (3 ans)",
+        sex: "Femelle",
+        breeder: "Dainichi Koi Farm",
+        origin: "Niigata, Japon",
+        grade: "AAA+ Show Quality",
+        price: 490,
+        old_price: 580,
+        in_stock: true,
+        featured: true,
+        image: "/src/assets/images/koi_kohaku_fish_1787477171729.jpg",
+        description: "Kohaku exceptionnel avec motif en 3 étapes (3-Step) et spot circulaire Maruten sur la tête. Blanc de neige immaculé (Shiroji) et rouge écarlate très dense (Beni).",
+        temperament: "Paisible et très sociable",
+        diet: "Riche en pigments naturels et spiruline"
+      },
+      {
+        id: 2,
+        name: "Showa Sanshoku Kage",
+        japanese_name: "昭和三色",
+        variety: "Showa",
+        category: "gosanke",
+        size_category: "large",
+        size_cm: 42,
+        age: "Nisai (2 ans)",
+        sex: "Mâle",
+        breeder: "Isa Koi Farm",
+        origin: "Ojiya, Niigata",
+        grade: "AAA Champion Bloodline",
+        price: 360,
+        old_price: null,
+        in_stock: true,
+        featured: true,
+        image: "/src/assets/images/koi_showa_fish_1787477187935.jpg",
+        description: "Showa remarquable au noir d'encre (Sumi) laqué sur la tête en motif Menware. Les nageoires pectorales présentent le Motoguro typique des grands Showa.",
+        temperament: "Vigoureux et dominant",
+        diet: "Haute teneur en protéines pour la croissance"
+      },
+      {
+        id: 3,
+        name: "Yamabuki Ogon Doré Pur",
+        japanese_name: "山吹黄金",
+        variety: "Yamabuki",
+        category: "hikari",
+        size_category: "medium",
+        size_cm: 32,
+        age: "Nisai (2 ans)",
+        sex: "Non sexé",
+        breeder: "Izumiya Koi Farm",
+        origin: "Niigata, Japon",
+        grade: "AA+ Métallique",
+        price: 185,
+        old_price: 220,
+        in_stock: true,
+        featured: true,
+        image: "/src/assets/images/koi_yamabuki_fish_1787477202088.jpg",
+        description: "Couleur or jaune métallique éclatante sans aucun défaut de reflet. Rayonne sous le soleil à la surface du bassin et vient manger directement dans la main.",
+        temperament: "Extrêmement familier et docile",
+        diet: "Pellets flottants équilibrés"
+      },
+      {
+        id: 4,
+        name: "Koï Butterfly Ginrin Platinum",
+        japanese_name: "銀鱗バタフライ",
+        variety: "Butterfly",
+        category: "butterfly",
+        size_category: "medium",
+        size_cm: 28,
+        age: "Nisai (2 ans)",
+        sex: "Femelle",
+        breeder: "Suda Koi Farm",
+        origin: "Niigata, Japon",
+        grade: "AA+ Longfin Platinum",
+        price: 195,
+        old_price: null,
+        in_stock: true,
+        featured: true,
+        image: "/src/assets/images/koi_butterfly_fish_1787477217177.jpg",
+        description: "Koï Butterfly aux longues nageoires voilées comme de la soie. Écailles brillantes diamant (Ginrin) étincelantes à chaque mouvement sous l'eau.",
+        temperament: "Nage gracieuse et très calme",
+        diet: "Alimentation riche en vitamines C et E"
+      },
+      {
+        id: 5,
+        name: "Taisho Sanke Traditionnel",
+        japanese_name: "大正三色",
+        variety: "Sanke",
+        category: "gosanke",
+        size_category: "large",
+        size_cm: 38,
+        age: "Nisai (2 ans)",
+        sex: "Femelle",
+        breeder: "Marusei Koi Farm",
+        origin: "Niigata, Japon",
+        grade: "AAA High Quality",
+        price: 290,
+        old_price: 340,
+        in_stock: true,
+        featured: false,
+        image: "/src/assets/images/koi_sanke_fish_1787477264325.jpg",
+        description: "Sanke tricolore classique avec base blanche pure, touches de rouge vif bien réparties et taches de noir Sumi élégamment placées au-dessus de la ligne latérale.",
+        temperament: "Sociable et très actif",
+        diet: "Aliment de couleur & croissance"
+      },
+      {
+        id: 6,
+        name: "Tancho Kohaku Étoile Rouge",
+        japanese_name: "丹頂",
+        variety: "Tancho",
+        category: "gosanke",
+        size_category: "medium",
+        size_cm: 30,
+        age: "Nisai (2 ans)",
+        sex: "Mâle",
+        breeder: "Marudo Koi Farm",
+        origin: "Niigata, Japon",
+        grade: "AAA+ Symétrie Parfaite",
+        price: 320,
+        old_price: null,
+        in_stock: true,
+        featured: true,
+        image: "/src/assets/images/koi_tancho_fish_1787477235913.jpg",
+        description: "Le symbole du Japon : corps blanc pur immaculé et disque rouge parfaitement circulaire et centré sur la tête. Spécimen rare très recherché par les collectionneurs.",
+        temperament: "Majestueux et paisible",
+        diet: "Nourriture d'ornement premium"
+      },
+      {
+        id: 7,
+        name: "Kin Matsuba Doré Pomme de Pin",
+        japanese_name: "金松葉",
+        variety: "Matsuba",
+        category: "hikari",
+        size_category: "medium",
+        size_cm: 35,
+        age: "Nisai (2 ans)",
+        sex: "Non sexé",
+        breeder: "Maruhiro Koi Farm",
+        origin: "Niigata, Japon",
+        grade: "AA+ Métallique Écaillé",
+        price: 175,
+        old_price: 210,
+        in_stock: true,
+        featured: false,
+        image: "/src/assets/images/koi_matsuba_fish_1787477278072.jpg",
+        description: "Superbe robe dorée ornée d'un motif réticulé noir au centre de chaque écaille créant un effet 'pomme de pin' géométrique très spectaculaire.",
+        temperament: "Robuste et gourmand",
+        diet: "Granulés tous temps"
+      },
+      {
+        id: 8,
+        name: "Asagi Bleu Indigo & Joues Rouges",
+        japanese_name: "浅黄",
+        variety: "Asagi",
+        category: "gosanke",
+        size_category: "large",
+        size_cm: 45,
+        age: "Sansai (3 ans)",
+        sex: "Mâle",
+        breeder: "Otsuka Koi Farm",
+        origin: "Niigata, Japon",
+        grade: "AAA Lignée Pure",
+        price: 410,
+        old_price: null,
+        in_stock: true,
+        featured: true,
+        image: "/src/assets/images/koi_asagi_fish_1787477251484.jpg",
+        description: "Variété historique japonaise par excellence : dos bleu indigo bordé d'écailles argentées maillées et flancs rouge sang intense avec tête blanche très propre.",
+        temperament: "Indépendant et résistant",
+        diet: "Aliment naturel haute digestibilité"
+      }
+    ];
+
+    // STATE STORE
+    let currentCategory = 'all';
+    let currentSearchTerm = '';
+    let currentSizeFilter = 'all';
+    let currentSort = 'featured';
+    let cart = [];
+    let wishlist = [];
+    let currentSlide = 0;
+    let carouselInterval = null;
+
+    // INITIALIZATION
+    document.addEventListener('DOMContentLoaded', () => {
+      loadStateFromStorage();
+      renderCatalog();
+      updateCartUI();
+      updateWishlistUI();
+      document.getElementById('total-fish-count').innerText = KOI_DATA.length;
+      startCarouselAutoPlay();
+    });
+
+    // CAROUSEL LOGIC
+    function startCarouselAutoPlay() {
+      if (carouselInterval) clearInterval(carouselInterval);
+      carouselInterval = setInterval(() => {
+        nextCarouselSlide();
+      }, 5000);
+    }
+
+    function setCarouselSlide(index) {
+      const slides = document.querySelectorAll('.carousel-slide');
+      const dots = document.querySelectorAll('.carousel-dot');
+      if (index < 0) index = slides.length - 1;
+      if (index >= slides.length) index = 0;
+
+      currentSlide = index;
+
+      slides.forEach((slide, i) => {
+        if (i === currentSlide) {
+          slide.classList.remove('opacity-0', 'scale-105', 'pointer-events-none', 'z-0');
+          slide.classList.add('opacity-100', 'scale-100', 'z-10');
+        } else {
+          slide.classList.remove('opacity-100', 'scale-100', 'z-10');
+          slide.classList.add('opacity-0', 'scale-105', 'pointer-events-none', 'z-0');
+        }
+      });
+
+      dots.forEach((dot, i) => {
+        if (i === currentSlide) {
+          dot.classList.remove('w-2.5', 'bg-white/40');
+          dot.classList.add('w-8', 'bg-orange-500');
+        } else {
+          dot.classList.remove('w-8', 'bg-orange-500');
+          dot.classList.add('w-2.5', 'bg-white/40');
+        }
+      });
+
+      startCarouselAutoPlay();
+    }
+
+    function nextCarouselSlide() {
+      setCarouselSlide(currentSlide + 1);
+    }
+
+    function prevCarouselSlide() {
+      setCarouselSlide(currentSlide - 1);
+    }
+
+    function loadStateFromStorage() {
+      try {
+        const savedCart = localStorage.getItem('koi_cart_v1');
+        if (savedCart) cart = JSON.parse(savedCart);
+        const savedWishlist = localStorage.getItem('koi_wishlist_v1');
+        if (savedWishlist) wishlist = JSON.parse(savedWishlist);
+      } catch (e) {
+        console.error("Storage error:", e);
+      }
+    }
+
+    function saveStateToStorage() {
+      try {
+        localStorage.setItem('koi_cart_v1', JSON.stringify(cart));
+        localStorage.setItem('koi_wishlist_v1', JSON.stringify(wishlist));
+      } catch (e) {
+        console.error("Storage save error:", e);
+      }
+    }
+
+    // FILTER & SEARCH HANDLERS
+    function setCategoryFilter(category) {
+      currentCategory = category;
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        if (btn.dataset.category === category) {
+          btn.classList.remove('bg-slate-800', 'text-slate-300');
+          btn.classList.add('bg-orange-600', 'text-white', 'active');
+        } else {
+          btn.classList.remove('bg-orange-600', 'text-white', 'active');
+          btn.classList.add('bg-slate-800', 'text-slate-300');
+        }
+      });
+      applyFilters();
+    }
+
+    function filterByVariety(variety) {
+      currentSearchTerm = variety;
+      document.getElementById('search-input').value = variety;
+      document.getElementById('mobile-search-input').value = variety;
+      document.getElementById('clear-search-btn').classList.remove('hidden');
+      applyFilters();
+      window.location.href = "#catalogue";
+    }
+
+    function handleSearch(query) {
+      currentSearchTerm = query.trim().toLowerCase();
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (currentSearchTerm) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      applyFilters();
+    }
+
+    function clearSearch() {
+      currentSearchTerm = '';
+      document.getElementById('search-input').value = '';
+      document.getElementById('mobile-search-input').value = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      applyFilters();
+    }
+
+    function applyFilters() {
+      currentSizeFilter = document.getElementById('size-select').value;
+      currentSort = document.getElementById('sort-select').value;
+      
+      const resetBtn = document.getElementById('reset-filter-btn');
+      const hasActiveFilters = currentCategory !== 'all' || currentSearchTerm !== '' || currentSizeFilter !== 'all';
+      
+      if (hasActiveFilters) {
+        resetBtn.classList.remove('hidden');
+      } else {
+        resetBtn.classList.add('hidden');
+      }
+
+      renderActiveFilterTags();
+      renderCatalog();
+    }
+
+    function resetAllFilters() {
+      currentCategory = 'all';
+      currentSearchTerm = '';
+      currentSizeFilter = 'all';
+      currentSort = 'featured';
+
+      document.getElementById('search-input').value = '';
+      document.getElementById('mobile-search-input').value = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      document.getElementById('size-select').value = 'all';
+      document.getElementById('sort-select').value = 'featured';
+
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        if (btn.dataset.category === 'all') {
+          btn.classList.add('bg-orange-600', 'text-white', 'active');
+          btn.classList.remove('bg-slate-800', 'text-slate-300');
+        } else {
+          btn.classList.remove('bg-orange-600', 'text-white', 'active');
+          btn.classList.add('bg-slate-800', 'text-slate-300');
+        }
+      });
+
+      applyFilters();
+    }
+
+    function renderActiveFilterTags() {
+      const container = document.getElementById('active-filters-container');
+      const row = document.getElementById('active-filters-row');
+      container.innerHTML = '';
+
+      let tagsCount = 0;
+
+      if (currentCategory !== 'all') {
+        tagsCount++;
+        container.innerHTML += `
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-orange-500/20 text-orange-300 border border-orange-500/40">
+            Rayon: ${currentCategory}
+            <button onclick="setCategoryFilter('all')" class="hover:text-white"><i class="fas fa-times text-[10px]"></i></button>
+          </span>
+        `;
+      }
+
+      if (currentSearchTerm) {
+        tagsCount++;
+        container.innerHTML += `
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-sky-500/20 text-sky-300 border border-sky-500/40">
+            "${currentSearchTerm}"
+            <button onclick="clearSearch()" class="hover:text-white"><i class="fas fa-times text-[10px]"></i></button>
+          </span>
+        `;
+      }
+
+      if (currentSizeFilter !== 'all') {
+        tagsCount++;
+        container.innerHTML += `
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+            Taille: ${currentSizeFilter}
+            <button onclick="document.getElementById('size-select').value='all'; applyFilters();" class="hover:text-white"><i class="fas fa-times text-[10px]"></i></button>
+          </span>
+        `;
+      }
+
+      if (tagsCount > 0) {
+        row.classList.remove('hidden');
+      } else {
+        row.classList.add('hidden');
+      }
+    }
+
+    // CATALOG RENDER ENGINE
+    function renderCatalog() {
+      const grid = document.getElementById('fish-grid');
+      const emptyState = document.getElementById('empty-state');
+
+      let filtered = KOI_DATA.filter(fish => {
+        // Category
+        if (currentCategory === 'gosanke' && fish.category !== 'gosanke') return false;
+        if (currentCategory === 'butterfly' && fish.category !== 'butterfly') return false;
+        if (currentCategory === 'hikari' && fish.category !== 'hikari') return false;
+        if (currentCategory === 'tosai' && fish.category !== 'tosai' && fish.size_cm > 20) return false;
+        if (currentCategory === 'nisai' && fish.size_cm < 35) return false;
+
+        // Size
+        if (currentSizeFilter === 'small' && fish.size_cm > 20) return false;
+        if (currentSizeFilter === 'medium' && (fish.size_cm < 21 || fish.size_cm > 35)) return false;
+        if (currentSizeFilter === 'large' && (fish.size_cm < 36 || fish.size_cm > 55)) return false;
+
+        // Search query
+        if (currentSearchTerm) {
+          const matchName = fish.name.toLowerCase().includes(currentSearchTerm);
+          const matchVariety = fish.variety.toLowerCase().includes(currentSearchTerm);
+          const matchBreeder = fish.breeder.toLowerCase().includes(currentSearchTerm);
+          const matchDesc = fish.description.toLowerCase().includes(currentSearchTerm);
+          if (!matchName && !matchVariety && !matchBreeder && !matchDesc) return false;
+        }
+
+        return true;
+      });
+
+      // Sorting
+      if (currentSort === 'price-asc') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (currentSort === 'price-desc') {
+        filtered.sort((a, b) => b.price - a.price);
+      } else if (currentSort === 'size-desc') {
+        filtered.sort((a, b) => b.size_cm - a.size_cm);
+      } else {
+        // Featured
+        filtered.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(fish => {
+        const isWish = wishlist.some(item => item.id === fish.id);
+        const inCart = cart.some(item => item.id === fish.id);
+
+        return `
+          <div class="fish-product-card group bg-gradient-to-b from-[#0f2038] to-[#0a1626] rounded-3xl border border-slate-800/90 hover:border-orange-500/50 shadow-xl overflow-hidden flex flex-col justify-between transition-all duration-300 transform hover:-translate-y-1">
+            
+            <!-- IMAGE TOP SECTION WITH REAL FISH PHOTO -->
+            <div class="relative h-64 bg-slate-950 overflow-hidden cursor-pointer" onclick="openProductModal(${fish.id})">
+              <img 
+                src="${fish.image}" 
+                alt="${fish.name}" 
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+              >
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0a1626] via-transparent to-black/30"></div>
+              
+              <!-- BADGES -->
+              <div class="absolute top-3 left-3 flex flex-col gap-1.5 z-10">
+                <span class="bg-black/60 backdrop-blur-md text-amber-300 text-[10px] font-extrabold px-2 py-0.5 rounded-md border border-amber-500/30 uppercase tracking-wider">
+                  ${fish.grade}
+                </span>
+                ${fish.old_price ? `<span class="bg-red-600 text-white text-[10px] font-black px-2 py-0.5 rounded-md shadow">PROMO</span>` : ''}
+              </div>
+
+              <!-- WISHLIST HEART BUTTON -->
+              <button 
+                onclick="event.stopPropagation(); toggleWishlist(${fish.id})" 
+                class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/60 backdrop-blur-md text-white hover:text-red-400 hover:scale-110 transition flex items-center justify-center border border-white/10"
+                title="Ajouter aux favoris"
+              >
+                <i class="fa${isWish ? 's text-red-500' : 'r'} fa-heart text-sm"></i>
+              </button>
+
+              <!-- SIZE BADGE -->
+              <div class="absolute bottom-3 left-3 z-10">
+                <span class="bg-slate-900/90 backdrop-blur text-white text-xs font-bold px-2.5 py-1 rounded-lg border border-slate-700">
+                  <i class="fas fa-ruler-horizontal text-orange-400 mr-1"></i> ${fish.size_cm} cm
+                </span>
+              </div>
+
+              <!-- AGE / ORIGIN TAG -->
+              <div class="absolute bottom-3 right-3 z-10">
+                <span class="bg-orange-950/80 text-orange-300 text-[11px] font-semibold px-2 py-0.5 rounded-md border border-orange-500/30">
+                  ${fish.age}
+                </span>
+              </div>
+            </div>
+
+            <!-- CONTENT BODY -->
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-[11px] text-slate-400 mb-1">
+                  <span>${fish.breeder}</span>
+                  <span class="text-slate-500">${fish.japanese_name}</span>
+                </div>
+
+                <h3 
+                  onclick="openProductModal(${fish.id})"
+                  class="text-lg font-bold text-white group-hover:text-orange-400 transition font-heading cursor-pointer leading-snug"
+                >
+                  ${fish.name}
+                </h3>
+
+                <p class="text-xs text-slate-300 line-clamp-2 mt-2 leading-relaxed font-normal">
+                  ${fish.description}
+                </p>
+              </div>
+
+              <!-- PRICE & ACTIONS -->
+              <div class="mt-5 pt-4 border-t border-slate-800 flex items-center justify-between">
+                <div>
+                  ${fish.old_price ? `<span class="text-xs text-slate-500 line-through mr-1">${fish.old_price} €</span>` : ''}
+                  <div class="text-2xl font-black text-white font-heading text-orange-400 leading-none">
+                    ${fish.price} €
+                  </div>
+                  <span class="text-[10px] text-slate-400">TVA incluse • Port sous O2</span>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <button 
+                    onclick="openProductModal(${fish.id})"
+                    class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition text-xs"
+                    title="Voir la fiche détaillée"
+                  >
+                    <i class="fas fa-eye"></i>
+                  </button>
+
+                  <button 
+                    onclick="quickAddToCart(${fish.id})"
+                    class="px-4 py-2.5 rounded-xl ${inCart ? 'bg-emerald-600 hover:bg-emerald-500' : 'bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700'} text-white text-xs font-bold shadow-lg shadow-orange-500/20 transition flex items-center gap-1.5"
+                  >
+                    <i class="fas fa-${inCart ? 'check' : 'cart-plus'}"></i>
+                    <span>${inCart ? 'Ajouté' : 'Acheter'}</span>
+                  </button>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        `;
+      }).join('');
+    }
+
+    // CART MANAGEMENT
+    function quickAddToCart(fishId) {
+      const fish = KOI_DATA.find(item => item.id === fishId);
+      if (!fish) return;
+
+      const existingIndex = cart.findIndex(item => item.id === fishId && item.type === 'fish');
+      if (existingIndex > -1) {
+        showToast(`"${fish.name}" est déjà dans votre panier`, 'info');
+      } else {
+        cart.push({
+          id: fish.id,
+          type: 'fish',
+          name: fish.name,
+          price: fish.price,
+          size: `${fish.size_cm} cm`,
+          image: fish.image,
+          quantity: 1
+        });
+        showToast(`"${fish.name}" ajouté au panier !`, 'success');
+      }
+
+      saveStateToStorage();
+      updateCartUI();
+      renderCatalog();
+    }
+
+    function addAccessoryToCart(name, price, icon) {
+      const existing = cart.find(item => item.name === name);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({
+          id: 'acc_' + Date.now(),
+          type: 'accessory',
+          name: name,
+          price: price,
+          size: 'Accessoire',
+          icon: icon,
+          quantity: 1
+        });
+      }
+
+      showToast(`"${name}" ajouté au panier !`, 'success');
+      saveStateToStorage();
+      updateCartUI();
+      toggleCartDrawer(true);
+    }
+
+    function updateCartQuantity(index, delta) {
+      if (cart[index]) {
+        cart[index].quantity += delta;
+        if (cart[index].quantity <= 0) {
+          cart.splice(index, 1);
+        }
+      }
+      saveStateToStorage();
+      updateCartUI();
+      renderCatalog();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      saveStateToStorage();
+      updateCartUI();
+      renderCatalog();
+    }
+
+    function updateCartUI() {
+      const countBadge = document.getElementById('cart-count');
+      const totalBadge = document.getElementById('cart-total-badge');
+      const drawerCount = document.getElementById('drawer-items-count');
+      const itemsContainer = document.getElementById('cart-items-container');
+      const subtotalEl = document.getElementById('cart-subtotal');
+      const grandtotalEl = document.getElementById('cart-grandtotal');
+      const progressBar = document.getElementById('shipping-progress-bar');
+      const progressText = document.getElementById('shipping-progress-text');
+      const orderModalTotal = document.getElementById('order-modal-total');
+
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+      countBadge.innerText = totalItems;
+      totalBadge.innerText = `${totalPrice.toFixed(0)}€`;
+      drawerCount.innerText = `${totalItems} article${totalItems > 1 ? 's' : ''}`;
+      subtotalEl.innerText = `${totalPrice.toFixed(2)} €`;
+      grandtotalEl.innerText = `${totalPrice.toFixed(2)} €`;
+      if (orderModalTotal) orderModalTotal.innerText = `${totalPrice.toFixed(2)} €`;
+
+      // Free shipping progress logic (at 250€)
+      const freeShippingThreshold = 250;
+      const progressPercent = Math.min(100, (totalPrice / freeShippingThreshold) * 100);
+      progressBar.style.width = `${progressPercent}%`;
+
+      if (totalPrice >= freeShippingThreshold) {
+        progressText.innerHTML = `🎉 <strong class="text-emerald-400">Livraison Express Offerte</strong> atteinte !`;
+      } else if (totalPrice > 0) {
+        const diff = (freeShippingThreshold - totalPrice).toFixed(2);
+        progressText.innerHTML = `Plus que <strong class="text-orange-400">${diff} €</strong> pour la livraison offerte`;
+      } else {
+        progressText.innerText = "Livraison express sécurisée sous oxygène";
+      }
+
+      // Render Drawer items
+      if (cart.length === 0) {
+        itemsContainer.innerHTML = `
+          <div class="text-center py-12 text-slate-400 space-y-3">
+            <div class="w-16 h-16 bg-slate-800 rounded-full flex items-center justify-center mx-auto text-2xl text-slate-500">
+              <i class="fas fa-shopping-basket"></i>
+            </div>
+            <h4 class="text-white font-bold">Votre panier est vide</h4>
+            <p class="text-xs max-w-xs mx-auto">Parcourez notre catalogue et sélectionnez votre carpe Koï coup de cœur.</p>
+            <button onclick="toggleCartDrawer(false)" class="mt-2 px-4 py-2 bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold rounded-xl transition">
+              Découvrir les spécimens
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      itemsContainer.innerHTML = cart.map((item, index) => {
+        return `
+          <div class="flex items-center gap-3 p-3 bg-slate-900/90 rounded-2xl border border-slate-800">
+            ${item.image ? `
+              <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded-xl bg-slate-950 shrink-0">
+            ` : `
+              <div class="w-16 h-16 rounded-xl bg-slate-800 flex items-center justify-center text-2xl shrink-0">
+                ${item.icon || '🐟'}
+              </div>
+            `}
+            
+            <div class="flex-1 min-w-0">
+              <h4 class="text-xs font-bold text-white truncate">${item.name}</h4>
+              <p class="text-[11px] text-slate-400">${item.size} • <span class="text-orange-400 font-bold">${item.price} €</span></p>
+              
+              <div class="flex items-center gap-2 mt-2">
+                ${item.type === 'accessory' ? `
+                  <div class="flex items-center border border-slate-700 rounded-lg overflow-hidden text-xs">
+                    <button onclick="updateCartQuantity(${index}, -1)" class="px-2 py-0.5 hover:bg-slate-800 text-slate-300">-</button>
+                    <span class="px-2 font-bold text-white">${item.quantity}</span>
+                    <button onclick="updateCartQuantity(${index}, 1)" class="px-2 py-0.5 hover:bg-slate-800 text-slate-300">+</button>
+                  </div>
+                ` : `
+                  <span class="text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded font-medium">Spécimen unique</span>
+                `}
+              </div>
+            </div>
+
+            <button onclick="removeFromCart(${index})" class="p-2 text-slate-500 hover:text-red-400 transition" title="Retirer">
+              <i class="fas fa-trash-alt text-xs"></i>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleCartDrawer(open) {
+      const drawer = document.getElementById('cart-drawer');
+      if (open) {
+        drawer.classList.remove('hidden');
+      } else {
+        drawer.classList.add('hidden');
+      }
+    }
+
+    // WISHLIST MANAGEMENT
+    function toggleWishlist(fishId) {
+      const fish = KOI_DATA.find(item => item.id === fishId);
+      if (!fish) return;
+
+      const index = wishlist.findIndex(item => item.id === fishId);
+      if (index > -1) {
+        wishlist.splice(index, 1);
+        showToast(`"${fish.name}" retiré des favoris`, 'info');
+      } else {
+        wishlist.push(fish);
+        showToast(`"${fish.name}" ajouté aux favoris ❤️`, 'success');
+      }
+
+      saveStateToStorage();
+      updateWishlistUI();
+      renderCatalog();
+    }
+
+    function updateWishlistUI() {
+      const countEl = document.getElementById('wishlist-count');
+      countEl.innerText = wishlist.length;
+
+      const container = document.getElementById('wishlist-items-container');
+      if (!container) return;
+
+      if (wishlist.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 text-slate-400 space-y-2">
+            <i class="far fa-heart text-3xl text-slate-600"></i>
+            <p class="text-xs">Vous n'avez aucun spécimen en favoris pour le moment.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = wishlist.map(fish => `
+        <div class="flex items-center justify-between gap-3 p-3 bg-slate-900 rounded-2xl border border-slate-800">
+          <div class="flex items-center gap-3">
+            <img src="${fish.image}" alt="${fish.name}" class="w-14 h-14 object-cover rounded-xl bg-slate-950 shrink-0">
+            <div>
+              <h4 class="text-xs font-bold text-white">${fish.name}</h4>
+              <p class="text-[11px] text-slate-400">${fish.size_cm} cm • ${fish.breeder}</p>
+              <span class="text-xs font-black text-orange-400 font-heading">${fish.price} €</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="quickAddToCart(${fish.id}); closeWishlistModal();" class="px-3 py-1.5 bg-orange-600 hover:bg-orange-500 text-white rounded-lg text-xs font-bold transition">
+              Panier
+            </button>
+            <button onclick="toggleWishlist(${fish.id})" class="p-1.5 text-slate-500 hover:text-red-400 text-xs">
+              <i class="fas fa-trash-alt"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openWishlistModal() {
+      updateWishlistUI();
+      document.getElementById('wishlist-modal').classList.remove('hidden');
+    }
+
+    function closeWishlistModal() {
+      document.getElementById('wishlist-modal').classList.add('hidden');
+    }
+
+    // SPECIMEN DETAIL MODAL
+    function openProductModal(fishId) {
+      const fish = KOI_DATA.find(item => item.id === fishId);
+      if (!fish) return;
+
+      const modal = document.getElementById('product-modal');
+      const content = document.getElementById('product-modal-content');
+      const isWish = wishlist.some(item => item.id === fish.id);
+      const inCart = cart.some(item => item.id === fish.id);
+
+      content.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+          
+          <!-- IMAGE & MEDIA -->
+          <div class="space-y-3">
+            <div class="relative h-72 sm:h-80 rounded-2xl overflow-hidden bg-slate-950 border border-slate-700">
+              <img src="${fish.image}" alt="${fish.name}" class="w-full h-full object-cover">
+              <div class="absolute top-3 left-3 bg-black/60 backdrop-blur text-amber-300 text-xs font-bold px-2.5 py-1 rounded-lg border border-amber-500/30">
+                ${fish.grade}
+              </div>
+            </div>
+
+            <!-- ACCLIMATATION GUARANTEE BADGE -->
+            <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 flex items-center gap-3">
+              <i class="fas fa-shield-virus text-emerald-400 text-xl shrink-0"></i>
+              <div>
+                <h5 class="text-xs font-bold text-white">Quarantaine Sanitaire 4 Semaines</h5>
+                <p class="text-[11px] text-slate-400">Contrôle KHV & parasites négatif certifié</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- DETAILS & BUY -->
+          <div class="space-y-4">
+            <div>
+              <div class="flex items-center justify-between text-xs text-slate-400">
+                <span>Éleveur : <strong class="text-white">${fish.breeder}</strong> (${fish.origin})</span>
+                <span class="text-orange-400 font-bold">${fish.japanese_name}</span>
+              </div>
+              <h2 class="text-2xl font-black text-white font-heading mt-1">${fish.name}</h2>
+              <div class="flex flex-wrap items-center gap-2 mt-2">
+                <span class="bg-slate-800 text-slate-200 text-xs px-2.5 py-1 rounded-lg font-semibold border border-slate-700">
+                  <i class="fas fa-ruler text-orange-400 mr-1"></i> ${fish.size_cm} cm
+                </span>
+                <span class="bg-slate-800 text-slate-200 text-xs px-2.5 py-1 rounded-lg font-semibold border border-slate-700">
+                  <i class="fas fa-calendar-alt text-sky-400 mr-1"></i> ${fish.age}
+                </span>
+                <span class="bg-slate-800 text-slate-200 text-xs px-2.5 py-1 rounded-lg font-semibold border border-slate-700">
+                  <i class="fas fa-venus-mars text-rose-400 mr-1"></i> ${fish.sex}
+                </span>
+              </div>
+            </div>
+
+            <p class="text-xs text-slate-300 leading-relaxed">
+              ${fish.description}
+            </p>
+
+            <div class="bg-slate-900/90 rounded-xl p-3.5 border border-slate-800 space-y-2 text-xs">
+              <div class="flex justify-between">
+                <span class="text-slate-400">Tempérament :</span>
+                <span class="text-white font-medium">${fish.temperament}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-400">Alimentation conseillée :</span>
+                <span class="text-white font-medium">${fish.diet}</span>
+              </div>
+            </div>
+
+            <!-- PRICE & CART BUTTON -->
+            <div class="pt-3 border-t border-slate-800 flex items-center justify-between">
+              <div>
+                ${fish.old_price ? `<span class="text-xs text-slate-500 line-through">${fish.old_price} €</span>` : ''}
+                <div class="text-3xl font-black text-orange-400 font-heading leading-none">${fish.price} €</div>
+                <span class="text-[10px] text-emerald-400 font-semibold"><i class="fas fa-truck"></i> Transport sous oxygène garanti</span>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button 
+                  onclick="toggleWishlist(${fish.id}); openProductModal(${fish.id});" 
+                  class="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white transition text-sm"
+                  title="Favoris"
+                >
+                  <i class="fa${isWish ? 's text-red-500' : 'r'} fa-heart"></i>
+                </button>
+
+                <button 
+                  onclick="quickAddToCart(${fish.id}); closeProductModal(); toggleCartDrawer(true);"
+                  class="px-5 py-3 rounded-xl bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white font-bold text-xs shadow-xl shadow-orange-500/25 transition flex items-center gap-2"
+                >
+                  <i class="fas fa-shopping-bag"></i>
+                  <span>Ajouter au Panier</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeProductModal() {
+      document.getElementById('product-modal').classList.add('hidden');
+    }
+
+    // CHECKOUT & WHATSAPP GENERATOR
+    function checkoutViaWhatsApp() {
+      if (cart.length === 0) {
+        showToast("Votre panier est vide.", "info");
+        return;
+      }
+
+      const itemsList = cart.map(item => `- ${item.name} (${item.size || ''}) : ${item.price * item.quantity}€`).join('%0A');
+      const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+      const message = `Bonjour Koï Prestige,%0A%0AJe souhaite commander / réserver les spécimens suivants :%0A${itemsList}%0A%0A*Total : ${total.toFixed(2)} €*%0A%0AMerci de me confirmer la disponibilité et le jour d'expédition souhaité.`;
+      
+      window.open(`https://wa.me/33600000000?text=${message}`, '_blank');
+    }
+
+    function openOrderFormModal() {
+      if (cart.length === 0) {
+        showToast("Votre panier est vide.", "info");
+        return;
+      }
+      toggleCartDrawer(false);
+      updateCartUI();
+      document.getElementById('order-modal').classList.remove('hidden');
+    }
+
+    function closeOrderModal() {
+      document.getElementById('order-modal').classList.add('hidden');
+    }
+
+    function submitOrder(event) {
+      event.preventDefault();
+      
+      const name = document.getElementById('order-name').value;
+      const phone = document.getElementById('order-phone').value;
+      const email = document.getElementById('order-email').value;
+      const mode = document.getElementById('order-mode').value;
+      const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+      closeOrderModal();
+      
+      // Clear cart on successful submission
+      cart = [];
+      saveStateToStorage();
+      updateCartUI();
+      renderCatalog();
+
+      showToast(`Merci ${name} ! Votre commande (${total.toFixed(2)}€) a été enregistrée. Nous vous contactons sous 2h.`, 'success', 5000);
+    }
+
+    // GUIDE MODAL
+    function openGuideModal() {
+      document.getElementById('guide-modal').classList.remove('hidden');
+    }
+
+    function closeGuideModal() {
+      document.getElementById('guide-modal').classList.add('hidden');
+    }
+
+    // TOAST NOTIFICATIONS
+    function showToast(message, type = 'success', duration = 3000) {
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toast-message');
+      const toastIcon = document.getElementById('toast-icon');
+
+      toastMessage.innerText = message;
+      if (type === 'success') {
+        toastIcon.innerHTML = '<i class="fas fa-check-circle text-emerald-400"></i>';
+      } else if (type === 'info') {
+        toastIcon.innerHTML = '<i class="fas fa-info-circle text-sky-400"></i>';
+      } else {
+        toastIcon.innerHTML = '<i class="fas fa-exclamation-circle text-orange-400"></i>';
+      }
+
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.remove('translate-y-4', 'opacity-0');
+        toast.classList.add('translate-y-0', 'opacity-100');
+      }, 10);
+
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, duration);
+    }
+  </script>
+</body>
+</html>

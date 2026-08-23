@@ -1,0 +1,6 @@
+{
+  "name": "Bassin & Koï Réunion 974",
+  "description": "Sélection et élevage de Carpes Koï et Poissons d'Ornement acclimatés à La Réunion",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
